@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import { BackLink, CourseView } from "./CourseView";
 
-// Course data lives in localStorage, so the page shell is static and the view renders on the client.
+// /course/?id=… — course data lives in localStorage, so one static page serves every course
+// (a static export can't pre-build a page per course id).
 export default function CoursePage() {
   return (
     <Suspense fallback={<BackLink />}>

@@ -8,6 +8,8 @@ A low-input finals week planner for college students. Enter a course, exam date 
 
 All data stays in the browser (localStorage). No accounts, no database.
 
+**Live:** https://gauss1033.github.io/finalsplan/
+
 ## Develop
 
 ```bash
@@ -17,12 +19,18 @@ npm test           # grade engine unit tests (Vitest)
 npm run typecheck
 ```
 
+## Deploy
+
+Static export (`output: "export"`) published to GitHub Pages by `.github/workflows/pages.yml` on every push to `main`.
+The workflow runs typecheck and tests first, and sets `PAGES_BASE_PATH=/finalsplan` for the build.
+Phase 3 features that need a server (Canvas feed proxy, Claude parsing) will need a separate host.
+
 ## Layout
 
 - `lib/engine/` — pure grade math, priority ranking, reason sentences, "sharpen this" nudges (fully unit-tested)
 - `lib/storage.ts` — versioned localStorage store
 - `components/` — quick-add form, course cards, tables, inputs
-- `app/` — dashboard, course detail (`/course/[id]`), GPA scale settings
+- `app/` — dashboard, course detail (`/course/?id=…`), GPA scale settings
 
 ## Priority formula
 

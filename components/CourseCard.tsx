@@ -18,7 +18,7 @@ export function CourseCard({
   rank: number;
   now: number;
 }) {
-  const href = `/course/${course.id}`;
+  const href = `/course/?id=${encodeURIComponent(course.id)}`;
   const support = a.reason.kind === "cannot-pass";
   const locked = a.locked !== null && !support;
   const tone = support

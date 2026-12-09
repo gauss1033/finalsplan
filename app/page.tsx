@@ -97,7 +97,7 @@ export default function Dashboard() {
               <ul className="divide-y divide-line rounded-2xl border border-line bg-surface">
                 {finished.map((i) => (
                   <li key={i.course.id}>
-                    <Link href={`/course/${i.course.id}`} className="flex justify-between px-4 py-3 text-sm">
+                    <Link href={`/course/?id=${encodeURIComponent(i.course.id)}`} className="flex justify-between px-4 py-3 text-sm">
                       <span className="font-medium">{i.course.name}</span>
                       <span className="text-muted">{formatExamTime(i.course.examAt)}</span>
                     </Link>

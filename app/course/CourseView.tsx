@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 import { CutoffsEditor } from "@/components/CutoffsEditor";
 import { CurrentGradeInput, FinalWeightInput } from "@/components/GradeInputs";
@@ -18,7 +18,7 @@ import { useNow } from "@/lib/useNow";
 const MATERIALS = ["Calculator", "Formula sheet", "Notes page", "Open book", "Nothing"];
 
 export function CourseView() {
-  const { id } = useParams<{ id: string }>();
+  const id = useSearchParams().get("id") ?? "";
   const data = useAppData();
   const now = useNow();
   const course = data?.courses.find((c) => c.id === id);
