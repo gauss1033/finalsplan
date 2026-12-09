@@ -5,6 +5,7 @@ import { DEFAULT_SETTINGS } from "./engine/defaults";
 import type { AppData, Course, Settings } from "./engine/types";
 import type { StoredPlan } from "./schedule/types";
 
+// Kept from the app's original name so saved courses survive the rename.
 const KEY = "finalsplan:v1";
 
 function emptyData(): AppData {

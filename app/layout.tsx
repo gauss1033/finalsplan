@@ -8,8 +8,8 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "FinalsPlan",
-  description: "What you need on each final, where your study time matters most, and a calm plan to get there.",
+  title: "Clutch",
+  description: "Know what you need on every final, where your study hours actually count, and get a calm plan for finals week.",
 };
 
 export const viewport: Viewport = {

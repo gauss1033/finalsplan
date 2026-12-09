@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-// GitHub Pages serves the site under /<repo>. The deploy workflow sets PAGES_BASE_PATH=/finalsplan;
+// GitHub Pages serves the site under /<repo>. The deploy workflow sets PAGES_BASE_PATH=/clutch;
 // locally it's empty so `npm run dev` stays at http://localhost:3000/.
 const basePath = process.env.PAGES_BASE_PATH ?? "";
 

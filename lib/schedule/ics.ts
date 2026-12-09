@@ -60,13 +60,13 @@ export function buildIcs(
 ): string {
   const names = new Map(courses.map((c) => [c.id, c.name]));
   const dtstamp = icsUtc(stamp);
-  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//FinalsPlan//EN", "CALSCALE:GREGORIAN", "X-WR-CALNAME:Finals"];
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Clutch//EN", "CALSCALE:GREGORIAN", "X-WR-CALNAME:Finals (Clutch)"];
 
   for (const c of courses) {
     const materials = c.allowedMaterials?.length ? `Allowed: ${c.allowedMaterials.join(", ")}` : undefined;
     lines.push(
       ...event([
-        ["UID", `exam-${c.id}@finalsplan`],
+        ["UID", `exam-${c.id}@clutch`],
         ["DTSTAMP", dtstamp],
         ["DTSTART", icsLocal(c.examAt)],
         ["DTEND", icsLocal(fromMin(toMin(c.examAt) + EXAM_LENGTH))],
@@ -84,7 +84,7 @@ export function buildIcs(
     const kind = reviewIds.has(b.id) ? "Review & practice test" : "Study";
     lines.push(
       ...event([
-        ["UID", `${b.id.replace(/[^A-Za-z0-9-]/g, "")}@finalsplan`],
+        ["UID", `${b.id.replace(/[^A-Za-z0-9-]/g, "")}@clutch`],
         ["DTSTAMP", dtstamp],
         ["DTSTART", icsLocal(b.start)],
         ["DTEND", icsLocal(fromMin(toMin(b.start) + b.minutes))],

@@ -14,7 +14,7 @@ export function AppHeader({ showTabs = true }: { showTabs?: boolean }) {
     <header className="mb-4">
       <div className="flex items-center justify-between">
         <Link href="/" className="text-xl font-bold tracking-tight">
-          Finals<span className="text-accent">Plan</span>
+          Clutch<span className="text-accent">.</span>
         </Link>
         <Link href="/settings/" className="text-sm text-muted hover:text-ink">
           GPA scale

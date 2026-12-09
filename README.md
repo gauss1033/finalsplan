@@ -1,4 +1,6 @@
-# FinalsPlan
+# Clutch
+
+Know what you need on every final, where your study hours actually count, and get a calm plan for finals week.
 
 A low-input finals week planner for college students. Enter a course, exam date and rough current grade, and see:
 
@@ -8,7 +10,7 @@ A low-input finals week planner for college students. Enter a course, exam date 
 
 All data stays in the browser (localStorage). No accounts, no database.
 
-**Live:** https://gauss1033.github.io/finalsplan/
+**Live:** https://gauss1033.github.io/clutch/
 
 ## Develop
 
@@ -22,7 +24,7 @@ npm run typecheck
 ## Deploy
 
 Static export (`output: "export"`) published to GitHub Pages by `.github/workflows/pages.yml` on every push to `main`.
-The workflow runs typecheck and tests first, and sets `PAGES_BASE_PATH=/finalsplan` for the build.
+The workflow runs typecheck and tests first, and sets `PAGES_BASE_PATH=/clutch` for the build.
 Phase 3 features that need a server (Canvas feed proxy, Claude parsing) will need a separate host.
 
 ## Layout
