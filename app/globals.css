@@ -1,26 +1,73 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --surface-2: #efede7;
+  --ink: #1d1d1f;
+  --muted: #66666d;
+  --line: #e1ded6;
+  --accent: #2d6a5c;
+  --accent-ink: #ffffff;
+  --accent-soft: #e2efe9;
+  --nudge: #fbf3dc;
+  --nudge-ink: #6f5310;
+  --support: #efeaf7;
+  --support-ink: #47396c;
+  --locked: #edf0f4;
+  --locked-ink: #435167;
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg: #131315;
+    --surface: #1c1c1f;
+    --surface-2: #262629;
+    --ink: #ececee;
+    --muted: #a1a1a9;
+    --line: #2f2f34;
+    --accent: #7cc3ad;
+    --accent-ink: #0e1d19;
+    --accent-soft: #1d332d;
+    --nudge: #2d2614;
+    --nudge-ink: #e8cd88;
+    --support: #29233a;
+    --support-ink: #d0c3f1;
+    --locked: #21252c;
+    --locked-ink: #b3bfd1;
+    color-scheme: dark;
   }
 }
 
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-nudge: var(--nudge);
+  --color-nudge-ink: var(--nudge-ink);
+  --color-support: var(--support);
+  --color-support-ink: var(--support-ink);
+  --color-locked: var(--locked);
+  --color-locked-ink: var(--locked-ink);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+input,
+select,
+textarea {
+  font-size: 16px; /* prevents iOS zoom on focus */
 }

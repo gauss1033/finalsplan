@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FinalsPlan
 
-## Getting Started
+A low-input finals week planner for college students. Enter a course, exam date and rough current grade, and see:
 
-First, run the development server:
+1. The score you need on each final for each letter grade
+2. Which courses are worth your study time, and which are locked in
+3. (Phase 2) A day-by-day study schedule
+
+All data stays in the browser (localStorage). No accounts, no database.
+
+## Develop
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm test           # grade engine unit tests (Vitest)
+npm run typecheck
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Layout
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `lib/engine/` — pure grade math, priority ranking, reason sentences, "sharpen this" nudges (fully unit-tested)
+- `lib/storage.ts` — versioned localStorage store
+- `components/` — quick-add form, course cards, tables, inputs
+- `app/` — dashboard, course detail (`/course/[id]`), GPA scale settings
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Priority formula
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Baseline final score = current grade. Upside = GPA gained at +10 points, downside = GPA lost at −10 points.
+Leverage = (upside + downside) × credit hours; locked courses get 0. Courses are sorted unlocked first,
+then by leverage rounded to the nearest 0.5, then by the sooner exam.

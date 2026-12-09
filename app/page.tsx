@@ -1,69 +1,147 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import { CourseCard } from "@/components/CourseCard";
+import { QuickAddForm } from "@/components/QuickAddForm";
+import { Card } from "@/components/ui";
+import { analyzeCourse } from "@/lib/engine/analyze";
+import { rankCourses } from "@/lib/engine/priority";
+import { formatExamTime, isPast } from "@/lib/time";
+import { useAppData } from "@/lib/storage";
+import { useNow } from "@/lib/useNow";
+
+export default function Dashboard() {
+  const data = useAppData();
+  const now = useNow();
+  const [adding, setAdding] = useState(false);
+
+  const { upcoming, finished } = useMemo(() => {
+    if (!data || now === null) return { upcoming: [], finished: [] };
+    const items = data.courses.map((course) => {
+      const analysis = analyzeCourse(course, data.settings.gpaScale);
+      return {
+        course,
+        analysis,
+        leverage: analysis.leverage.leverage,
+        locked: analysis.locked !== null,
+        examAt: course.examAt,
+      };
+    });
+    return {
+      upcoming: rankCourses(items.filter((i) => !isPast(i.examAt, now))),
+      finished: items.filter((i) => isPast(i.examAt, now)).sort((a, b) => (a.examAt < b.examAt ? 1 : -1)),
+    };
+  }, [data, now]);
+
+  if (!data || now === null) return <Header />;
+
+  const empty = data.courses.length === 0;
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main>
+      <Header showSettings={!empty} />
+
+      {empty ? (
+        <>
+          <p className="mb-5 mt-1 text-[15px] text-muted">
+            Add one final to start. You&apos;ll see what score you need for each grade right away, and you can
+            add more detail whenever you like.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+          <Card>
+            <QuickAddForm />
+          </Card>
+        </>
+      ) : (
+        <>
+          {upcoming.length > 0 && (
+            <section aria-labelledby="ranked">
+              <div className="mb-2 mt-1 flex items-baseline justify-between">
+                <h2 id="ranked" className="text-sm font-semibold text-muted">
+                  Where your study time counts most
+                </h2>
+              </div>
+              <ol className="space-y-3">
+                {upcoming.map((i, idx) => (
+                  <li key={i.course.id}>
+                    <CourseCard course={i.course} analysis={i.analysis} rank={idx + 1} now={now} />
+                  </li>
+                ))}
+              </ol>
+              <HowRanked />
+            </section>
+          )}
+
+          <div className="mt-5">
+            {adding ? (
+              <Card>
+                <h2 className="mb-4 font-semibold">Add another final</h2>
+                <QuickAddForm onDone={() => setAdding(false)} onCancel={() => setAdding(false)} />
+              </Card>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setAdding(true)}
+                className="h-12 w-full rounded-xl border border-dashed border-muted/50 font-medium text-accent hover:bg-surface"
+              >
+                + Add another final
+              </button>
+            )}
+          </div>
+
+          {finished.length > 0 && (
+            <section className="mt-8" aria-labelledby="finished">
+              <h2 id="finished" className="mb-2 text-sm font-semibold text-muted">
+                Finished
+              </h2>
+              <ul className="divide-y divide-line rounded-2xl border border-line bg-surface">
+                {finished.map((i) => (
+                  <li key={i.course.id}>
+                    <Link href={`/course/${i.course.id}`} className="flex justify-between px-4 py-3 text-sm">
+                      <span className="font-medium">{i.course.name}</span>
+                      <span className="text-muted">{formatExamTime(i.course.examAt)}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </>
+      )}
+    </main>
+  );
+}
+
+function Header({ showSettings }: { showSettings?: boolean }) {
+  return (
+    <header className="mb-3 flex items-center justify-between">
+      <h1 className="text-xl font-bold tracking-tight">
+        Finals<span className="text-accent">Plan</span>
+      </h1>
+      {showSettings && (
+        <Link href="/settings" className="text-sm text-muted hover:text-ink">
+          GPA scale
+        </Link>
+      )}
+    </header>
+  );
+}
+
+function HowRanked() {
+  return (
+    <details className="mt-3 text-sm text-muted">
+      <summary className="cursor-pointer select-none">How is this ranked?</summary>
+      <div className="mt-2 space-y-2 rounded-xl bg-surface-2 p-3 leading-relaxed">
+        <p>
+          We assume you&apos;ll score about your current grade on the final. Then we check how your GPA would
+          move if you scored 10 points higher or 10 points lower, and multiply that by credit hours. A bigger
+          swing means an extra hour of studying is worth more.
+        </p>
+        <p>
+          When two courses are close, the sooner exam goes first. Courses whose letter grade can&apos;t change go
+          last.
+        </p>
+      </div>
+    </details>
   );
 }
