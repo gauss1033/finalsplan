@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { DEFAULT_SETTINGS } from "./engine/defaults";
 import type { AppData, Course, Settings } from "./engine/types";
+import type { StoredPlan } from "./schedule/types";
 
 const KEY = "finalsplan:v1";
 
@@ -20,6 +21,7 @@ function load(): AppData {
       version: 1,
       courses: Array.isArray(parsed.courses) ? parsed.courses : [],
       settings: { ...DEFAULT_SETTINGS, ...parsed.settings },
+      schedule: parsed.schedule,
     };
   } catch {
     return emptyData();
@@ -99,4 +101,8 @@ export function removeCourse(id: string) {
 export function updateSettings(patch: Partial<Settings>) {
   const data = getSnapshot();
   write({ ...data, settings: { ...data.settings, ...patch } });
+}
+
+export function setPlan(plan: StoredPlan | undefined) {
+  write({ ...getSnapshot(), schedule: plan });
 }

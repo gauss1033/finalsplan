@@ -51,4 +51,7 @@ export const DEFAULT_SETTINGS: Settings = {
   gpaScale: DEFAULT_GPA_SCALE,
   hoursPerDay: 5,
   includeLockedInSchedule: false,
+  studyStart: "09:00",
+  studyEnd: "23:00",
+  blockedTimes: [],
 };

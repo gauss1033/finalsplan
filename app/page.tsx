@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { AppHeader } from "@/components/AppHeader";
 import { CourseCard } from "@/components/CourseCard";
 import { QuickAddForm } from "@/components/QuickAddForm";
 import { Card } from "@/components/ui";
@@ -34,13 +35,13 @@ export default function Dashboard() {
     };
   }, [data, now]);
 
-  if (!data || now === null) return <Header />;
+  if (!data || now === null) return <AppHeader showTabs={false} />;
 
   const empty = data.courses.length === 0;
 
   return (
     <main>
-      <Header showSettings={!empty} />
+      <AppHeader showTabs={!empty} />
 
       {empty ? (
         <>
@@ -109,21 +110,6 @@ export default function Dashboard() {
         </>
       )}
     </main>
-  );
-}
-
-function Header({ showSettings }: { showSettings?: boolean }) {
-  return (
-    <header className="mb-3 flex items-center justify-between">
-      <h1 className="text-xl font-bold tracking-tight">
-        Finals<span className="text-accent">Plan</span>
-      </h1>
-      {showSettings && (
-        <Link href="/settings" className="text-sm text-muted hover:text-ink">
-          GPA scale
-        </Link>
-      )}
-    </header>
   );
 }
 

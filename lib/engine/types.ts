@@ -1,3 +1,5 @@
+import type { BlockedTime, StoredPlan } from "../schedule/types";
+
 export const LETTERS = [
   "A",
   "A-",
@@ -56,16 +58,22 @@ export interface Course {
 
 export interface Settings {
   gpaScale: GpaScale;
-  /** Phase 2 */
+  /** Study hours available per day. */
   hoursPerDay: number;
-  /** Phase 2 */
+  /** Give locked courses a small review allocation. */
   includeLockedInSchedule: boolean;
+  /** "HH:mm" earliest and latest study time each day. */
+  studyStart: string;
+  studyEnd: string;
+  blockedTimes: BlockedTime[];
 }
 
 export interface AppData {
   version: 1;
   courses: Course[];
   settings: Settings;
+  /** The current study plan (Phase 2). */
+  schedule?: StoredPlan;
 }
 
 /** Everything the grade math needs for one scenario. */
